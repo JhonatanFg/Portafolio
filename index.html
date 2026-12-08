@@ -11,6 +11,32 @@
 
     <title>Jhonatan Flores | Portafolio</title>
 
+    <!-- CORRECCIÓN: iniciar siempre desde la presentación -->
+    <script>
+        (function () {
+            // Evitar que el navegador restaure una posición anterior.
+            if ("scrollRestoration" in history) {
+                history.scrollRestoration = "manual";
+            }
+
+            // Eliminar cualquier sección guardada en la URL.
+            if (window.location.hash) {
+                history.replaceState(
+                    null,
+                    document.title,
+                    window.location.pathname + window.location.search
+                );
+            }
+
+            // Volver al principio al entrar o recargar.
+            window.addEventListener("pageshow", function () {
+                if (!window.location.hash) {
+                    window.scrollTo(0, 0);
+                }
+            });
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -18,11 +44,13 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- Refuerzo para que la presentación inicial nunca quede oculta -->
+    <!-- PRESENTACIÓN PRINCIPAL: SIEMPRE VISIBLE -->
     <style>
         #inicio {
+            display: grid;
             visibility: visible !important;
             opacity: 1 !important;
+            scroll-margin-top: 95px;
         }
 
         #inicio > div,
@@ -37,17 +65,16 @@
             opacity: 1 !important;
             transform: none !important;
         }
-
-        #inicio {
-            display: grid;
-        }
     </style>
+
 </head>
 
 <body>
 
     <div class="orb one" aria-hidden="true"></div>
     <div class="orb two" aria-hidden="true"></div>
+
+    <!-- CABECERA -->
 
     <header>
 
@@ -122,11 +149,13 @@
             <div class="glass profile-card">
 
                 <div class="avatar">
+
                     <img
                         src="perfil.jpeg"
                         alt="Fotografía de Jhonatan Flores Gonzáles"
                         class="profile-photo"
                     >
+
                 </div>
 
                 <div class="profile-meta">
@@ -505,6 +534,8 @@
 
     </main>
 
+    <!-- PIE DE PÁGINA -->
+
     <footer>
 
         <div class="wrap">
@@ -517,13 +548,14 @@
     <script>
         "use strict";
 
-        // Desactivar el menú contextual del clic derecho
-        document.addEventListener("contextmenu", function(event) {
+        // DESACTIVAR MENÚ DEL CLIC DERECHO
+        document.addEventListener("contextmenu", function (event) {
             event.preventDefault();
         });
 
-        // ELEMENTOS
+        // ELEMENTOS PRINCIPALES
         const body = document.body;
+
         const menuBtn = document.getElementById("menuBtn");
         const nav = document.getElementById("nav");
 
@@ -531,10 +563,10 @@
         const themeIcon = document.getElementById("themeIcon");
         const themeLabel = document.getElementById("themeLabel");
 
-        // TEMA
+        // CAMBIO DE TEMA
         if (themeToggle && themeIcon && themeLabel) {
 
-            themeToggle.addEventListener("click", () => {
+            themeToggle.addEventListener("click", function () {
 
                 const isLight = body.classList.toggle("light");
 
@@ -550,7 +582,7 @@
 
         }
 
-        // MENÚ MÓVIL
+        // CERRAR MENÚ
         function closeMenu() {
 
             if (!nav || !menuBtn) return;
@@ -559,13 +591,15 @@
 
             menuBtn.setAttribute("aria-expanded", "false");
             menuBtn.setAttribute("aria-label", "Abrir menú");
+
             menuBtn.textContent = "☰";
 
         }
 
+        // ABRIR Y CERRAR MENÚ
         if (menuBtn && nav) {
 
-            menuBtn.addEventListener("click", () => {
+            menuBtn.addEventListener("click", function () {
 
                 const isOpen = nav.classList.toggle("open");
 
@@ -580,7 +614,8 @@
 
             });
 
-            nav.querySelectorAll("a").forEach(link => {
+            // CERRAR MENÚ AL SELECCIONAR UNA SECCIÓN
+            nav.querySelectorAll("a").forEach(function (link) {
                 link.addEventListener("click", closeMenu);
             });
 
@@ -593,7 +628,7 @@
             yearElement.textContent = new Date().getFullYear();
         }
 
-        // ANIMACIONES DE LAS SECCIONES SECUNDARIAS
+        // ANIMACIONES DE LAS DEMÁS SECCIONES
         // La presentación principal no utiliza reveal.
 
         const revealElements = document.querySelectorAll(".reveal");
@@ -602,13 +637,14 @@
 
             try {
 
-                const observer = new IntersectionObserver(entries => {
+                const observer = new IntersectionObserver(function (entries) {
 
-                    entries.forEach(entry => {
+                    entries.forEach(function (entry) {
 
                         if (entry.isIntersecting) {
 
                             entry.target.classList.add("visible");
+
                             observer.unobserve(entry.target);
 
                         }
@@ -619,14 +655,14 @@
                     threshold: 0.12
                 });
 
-                revealElements.forEach(element => {
+                revealElements.forEach(function (element) {
                     observer.observe(element);
                 });
 
             } catch (error) {
 
-                // Si falla el observador, mostrar todo el contenido.
-                revealElements.forEach(element => {
+                // Mostrar el contenido si falla el observador.
+                revealElements.forEach(function (element) {
                     element.classList.add("visible");
                 });
 
@@ -634,7 +670,8 @@
 
         } else {
 
-            revealElements.forEach(element => {
+            // Compatibilidad con navegadores antiguos.
+            revealElements.forEach(function (element) {
                 element.classList.add("visible");
             });
 
