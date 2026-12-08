@@ -17,9 +17,11 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
+
     <div class="orb one"></div>
     <div class="orb two"></div>
 
@@ -50,9 +52,12 @@
 
     <main class="wrap">
 
+        <!-- PRESENTACIÓN PRINCIPAL -->
+        <!-- Sin reveal para que siempre aparezca al entrar -->
+
         <section class="hero" id="inicio">
 
-            <div class="reveal">
+            <div>
 
                 <h1>
                     Hola, soy<br>
@@ -79,14 +84,16 @@
 
             </div>
 
-            <div class="glass profile-card reveal">
+            <div class="glass profile-card">
 
                 <div class="avatar">
+
                     <img
                         src="perfil.jpeg"
                         alt="Fotografía de Jhonatan Flores Gonzáles"
                         class="profile-photo"
                     >
+
                 </div>
 
                 <div class="profile-meta">
@@ -105,6 +112,8 @@
             </div>
 
         </section>
+
+        <!-- SOBRE MÍ -->
 
         <section id="sobre-mi">
 
@@ -171,6 +180,8 @@
 
         </section>
 
+        <!-- FORMACIÓN -->
+
         <section id="formacion">
 
             <div class="section-head reveal">
@@ -208,6 +219,8 @@
             </div>
 
         </section>
+
+        <!-- HABILIDADES -->
 
         <section id="habilidades">
 
@@ -343,6 +356,8 @@
 
         </section>
 
+        <!-- PROYECTOS -->
+
         <section id="proyectos">
 
             <div class="section-head reveal">
@@ -389,6 +404,8 @@
             </article>
 
         </section>
+
+        <!-- CONTACTO -->
 
         <section id="contacto">
 
@@ -471,6 +488,7 @@
             event.preventDefault();
         });
 
+        // ELEMENTOS PRINCIPALES
         const body = document.body;
         const menuBtn = document.getElementById("menuBtn");
         const nav = document.getElementById("nav");
@@ -479,6 +497,7 @@
         const themeIcon = document.getElementById("themeIcon");
         const themeLabel = document.getElementById("themeLabel");
 
+        // CAMBIO DE TEMA
         themeToggle.addEventListener("click", () => {
 
             const isLight = body.classList.toggle("light");
@@ -493,6 +512,7 @@
 
         });
 
+        // CERRAR MENÚ
         function closeMenu() {
 
             nav.classList.remove("open");
@@ -504,11 +524,13 @@
 
         }
 
+        // ABRIR Y CERRAR MENÚ
         menuBtn.addEventListener("click", () => {
 
             const isOpen = nav.classList.toggle("open");
 
             menuBtn.setAttribute("aria-expanded", String(isOpen));
+
             menuBtn.setAttribute(
                 "aria-label",
                 isOpen ? "Cerrar menú" : "Abrir menú"
@@ -518,38 +540,56 @@
 
         });
 
+        // CERRAR MENÚ AL SELECCIONAR UNA SECCIÓN
         nav.querySelectorAll("a").forEach(link => {
 
             link.addEventListener("click", closeMenu);
 
         });
 
+        // AÑO AUTOMÁTICO
         document.getElementById("year").textContent =
             new Date().getFullYear();
 
-        const observer = new IntersectionObserver(entries => {
+        // ANIMACIONES DE LAS DEMÁS SECCIONES
+        // La presentación principal no utiliza reveal.
 
-            entries.forEach(entry => {
+        if ("IntersectionObserver" in window) {
 
-                if (entry.isIntersecting) {
+            const observer = new IntersectionObserver(entries => {
 
-                    entry.target.classList.add("visible");
+                entries.forEach(entry => {
 
-                    observer.unobserve(entry.target);
+                    if (entry.isIntersecting) {
 
-                }
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.12
+            });
+
+            document.querySelectorAll(".reveal").forEach(element => {
+
+                observer.observe(element);
 
             });
 
-        }, {
-            threshold: 0.12
-        });
+        } else {
 
-        document.querySelectorAll(".reveal").forEach(element => {
+            // Compatibilidad con navegadores sin IntersectionObserver
+            document.querySelectorAll(".reveal").forEach(element => {
 
-            observer.observe(element);
+                element.classList.add("visible");
 
-        });
+            });
+
+        }
 
     </script>
 
