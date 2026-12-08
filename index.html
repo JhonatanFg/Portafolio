@@ -18,25 +18,61 @@
 
     <link rel="stylesheet" href="style.css">
 
+    <!-- Refuerzo para que la presentación inicial nunca quede oculta -->
+    <style>
+        #inicio {
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        #inicio > div,
+        #inicio h1,
+        #inicio h1 span,
+        #inicio p,
+        #inicio .hero-actions,
+        #inicio .profile-card,
+        #inicio .avatar,
+        #inicio .profile-meta {
+            visibility: visible !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+
+        #inicio {
+            display: grid;
+        }
+    </style>
 </head>
 
 <body>
 
-    <div class="orb one"></div>
-    <div class="orb two"></div>
+    <div class="orb one" aria-hidden="true"></div>
+    <div class="orb two" aria-hidden="true"></div>
 
     <header>
 
-        <a class="brand" href="#inicio">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">
             JF<span>.</span>
         </a>
 
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro">
-            <span id="themeIcon">☼</span>
+        <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Cambiar a tema claro"
+        >
+            <span id="themeIcon" aria-hidden="true">☼</span>
             <span class="toggle-label" id="themeLabel">Tema claro</span>
         </button>
 
-        <button class="menu" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <button
+            class="menu"
+            id="menuBtn"
+            type="button"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="nav"
+        >
             ☰
         </button>
 
@@ -53,11 +89,10 @@
     <main class="wrap">
 
         <!-- PRESENTACIÓN PRINCIPAL -->
-        <!-- Sin reveal para que siempre aparezca al entrar -->
 
         <section class="hero" id="inicio">
 
-            <div>
+            <div class="hero-content">
 
                 <h1>
                     Hola, soy<br>
@@ -87,13 +122,11 @@
             <div class="glass profile-card">
 
                 <div class="avatar">
-
                     <img
                         src="perfil.jpeg"
                         alt="Fotografía de Jhonatan Flores Gonzáles"
                         class="profile-photo"
                     >
-
                 </div>
 
                 <div class="profile-meta">
@@ -482,13 +515,14 @@
     </footer>
 
     <script>
+        "use strict";
 
-        // PROTECCIÓN BÁSICA: DESACTIVAR MENÚ DEL CLIC DERECHO
+        // Desactivar el menú contextual del clic derecho
         document.addEventListener("contextmenu", function(event) {
             event.preventDefault();
         });
 
-        // ELEMENTOS PRINCIPALES
+        // ELEMENTOS
         const body = document.body;
         const menuBtn = document.getElementById("menuBtn");
         const nav = document.getElementById("nav");
@@ -497,96 +531,111 @@
         const themeIcon = document.getElementById("themeIcon");
         const themeLabel = document.getElementById("themeLabel");
 
-        // CAMBIO DE TEMA
-        themeToggle.addEventListener("click", () => {
+        // TEMA
+        if (themeToggle && themeIcon && themeLabel) {
 
-            const isLight = body.classList.toggle("light");
+            themeToggle.addEventListener("click", () => {
 
-            themeIcon.textContent = isLight ? "☾" : "☼";
-            themeLabel.textContent = isLight ? "Tema oscuro" : "Tema claro";
+                const isLight = body.classList.toggle("light");
 
-            themeToggle.setAttribute(
-                "aria-label",
-                isLight ? "Cambiar a tema oscuro" : "Cambiar a tema claro"
-            );
+                themeIcon.textContent = isLight ? "☾" : "☼";
+                themeLabel.textContent = isLight ? "Tema oscuro" : "Tema claro";
 
-        });
+                themeToggle.setAttribute(
+                    "aria-label",
+                    isLight ? "Cambiar a tema oscuro" : "Cambiar a tema claro"
+                );
 
-        // CERRAR MENÚ
+            });
+
+        }
+
+        // MENÚ MÓVIL
         function closeMenu() {
+
+            if (!nav || !menuBtn) return;
 
             nav.classList.remove("open");
 
             menuBtn.setAttribute("aria-expanded", "false");
             menuBtn.setAttribute("aria-label", "Abrir menú");
-
             menuBtn.textContent = "☰";
 
         }
 
-        // ABRIR Y CERRAR MENÚ
-        menuBtn.addEventListener("click", () => {
+        if (menuBtn && nav) {
 
-            const isOpen = nav.classList.toggle("open");
+            menuBtn.addEventListener("click", () => {
 
-            menuBtn.setAttribute("aria-expanded", String(isOpen));
+                const isOpen = nav.classList.toggle("open");
 
-            menuBtn.setAttribute(
-                "aria-label",
-                isOpen ? "Cerrar menú" : "Abrir menú"
-            );
+                menuBtn.setAttribute("aria-expanded", String(isOpen));
 
-            menuBtn.textContent = isOpen ? "×" : "☰";
+                menuBtn.setAttribute(
+                    "aria-label",
+                    isOpen ? "Cerrar menú" : "Abrir menú"
+                );
 
-        });
+                menuBtn.textContent = isOpen ? "×" : "☰";
 
-        // CERRAR MENÚ AL SELECCIONAR UNA SECCIÓN
-        nav.querySelectorAll("a").forEach(link => {
+            });
 
-            link.addEventListener("click", closeMenu);
+            nav.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", closeMenu);
+            });
 
-        });
+        }
 
         // AÑO AUTOMÁTICO
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
+        const yearElement = document.getElementById("year");
 
-        // ANIMACIONES DE LAS DEMÁS SECCIONES
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
+
+        // ANIMACIONES DE LAS SECCIONES SECUNDARIAS
         // La presentación principal no utiliza reveal.
+
+        const revealElements = document.querySelectorAll(".reveal");
 
         if ("IntersectionObserver" in window) {
 
-            const observer = new IntersectionObserver(entries => {
+            try {
 
-                entries.forEach(entry => {
+                const observer = new IntersectionObserver(entries => {
 
-                    if (entry.isIntersecting) {
+                    entries.forEach(entry => {
 
-                        entry.target.classList.add("visible");
+                        if (entry.isIntersecting) {
 
-                        observer.unobserve(entry.target);
+                            entry.target.classList.add("visible");
+                            observer.unobserve(entry.target);
 
-                    }
+                        }
 
+                    });
+
+                }, {
+                    threshold: 0.12
                 });
 
-            }, {
-                threshold: 0.12
-            });
+                revealElements.forEach(element => {
+                    observer.observe(element);
+                });
 
-            document.querySelectorAll(".reveal").forEach(element => {
+            } catch (error) {
 
-                observer.observe(element);
+                // Si falla el observador, mostrar todo el contenido.
+                revealElements.forEach(element => {
+                    element.classList.add("visible");
+                });
 
-            });
+            }
 
         } else {
 
-            // Compatibilidad con navegadores sin IntersectionObserver
-            document.querySelectorAll(".reveal").forEach(element => {
-
+            revealElements.forEach(element => {
                 element.classList.add("visible");
-
             });
 
         }
