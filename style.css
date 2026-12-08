@@ -254,6 +254,12 @@ nav a:hover {
     padding: 86px 0 70px;
 }
 
+/* Presentación principal */
+.hero .reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -628,6 +634,7 @@ footer {
     font-size: 11px;
 }
 
+/* Animaciones de entrada para las demás secciones */
 .reveal {
     opacity: 0;
     transform: translateY(18px);
